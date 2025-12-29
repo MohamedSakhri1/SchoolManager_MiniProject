@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Détails de l'Élève</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">Gestion Scolaire</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/eleves">Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/filieres">Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/cours">Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-person-circle display-1 text-secondary"></i>
+                    </div>
+                    <h3 th:text="${eleve.prenom + ' ' + eleve.nom}">Prénom Nom</h3>
+                    <p class="text-muted mb-1"
+                        th:text="${eleve.filiere != null ? eleve.filiere.nom : 'Pas de filière'}">Filière</p>
+                    <div class="mt-3">
+                        <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}" class="btn btn-primary">Modifier</a>
+                        <a href="/eleves" class="btn btn-outline-secondary">Retour liste</a>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mt-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">Dossier Administratif</h5>
+                    </div>
+                    <ul class="list-group list-group-flush" th:if="${eleve.dossierAdministratif != null}">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>N° Inscription:</span>
+                            <strong th:text="${eleve.dossierAdministratif.numeroInscription}">12345</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Date Création:</span>
+                            <span
+                                th:text="${#temporals.format(eleve.dossierAdministratif.dateCreation, 'dd/MM/yyyy')}">-</span>
+                        </li>
+                    </ul>
+                    <div class="card-body text-center text-muted" th:if="${eleve.dossierAdministratif == null}">
+                        Pas de dossier associé.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h4 class="mb-0 text-primary">Informations Académiques</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Filière actuelle</h5>
+                        <p class="card-text" th:if="${eleve.filiere != null}">
+                            <strong th:text="${eleve.filiere.nom}">Nom Filière</strong>
+                            <span class="badge bg-info text-dark ms-2" th:text="${eleve.filiere.code}">CODE</span>
+                        </p>
+                        <p class="text-muted" th:if="${eleve.filiere == null}">Aucune filière assignée.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0 text-success">Cours Suivis</h4>
+                        <span class="badge bg-success rounded-pill"
+                            th:text="${eleve.coursList != null ? eleve.coursList.size() : 0}">0</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <div th:each="cours : ${eleve.coursList}"
+                                class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0" th:text="${cours.intitule}">Intitulé Cours</h6>
+                                    <small class="text-muted" th:text="${'Code: ' + cours.code}">Code</small>
+                                </div>
+                                <span class="badge bg-light text-dark border">En cours</span>
+                            </div>
+                            <div th:if="${#lists.isEmpty(eleve.coursList)}"
+                                class="list-group-item text-center text-muted py-3">
+                                Aucun cours suivi pour le moment.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

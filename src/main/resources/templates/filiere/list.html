@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Liste des Filières</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">Gestion Scolaire</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/eleves">Élèves</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/filieres">Filières</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/cours">Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary">Liste des Filières</h2>
+            <a href="/filieres/new" class="btn btn-success flex-shrink-0">
+                <i class="bi bi-plus-lg"></i> Nouvelle Filière
+            </a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Code</th>
+                            <th>Nom</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="filiere : ${filieres}">
+                            <td th:text="${filiere.code}">Code</td>
+                            <td th:text="${filiere.nom}">Nom</td>
+                            <td class="text-end">
+                                <a th:href="@{/filieres/{id}/eleves(id=${filiere.id})}"
+                                    class="btn btn-sm btn-outline-info me-1" title="Voir les élèves"><i
+                                        class="bi bi-people"></i></a>
+                                <a th:href="@{/filieres/{id}/cours(id=${filiere.id})}"
+                                    class="btn btn-sm btn-outline-secondary me-1" title="Voir les cours"><i
+                                        class="bi bi-book"></i></a>
+                                <a th:href="@{/filieres/edit/{id}(id=${filiere.id})}"
+                                    class="btn btn-sm btn-outline-primary me-1">Modifier</a>
+                                <a th:href="@{/filieres/delete/{id}(id=${filiere.id})}"
+                                    class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Êtes-vous sûr ?')">Supprimer</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(filieres)}">
+                            <td colspan="3" class="text-center py-4 text-muted">Aucune filière trouvée.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
